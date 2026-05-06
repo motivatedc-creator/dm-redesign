@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { MessageCircle, Phone, MapPin, Mail, Instagram, ArrowRight } from "lucide-react";
+import { Logo } from "./Logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-primary border-t border-border-hairline blueprint-grid">
+    <footer className="bg-bg-primary border-t border-border-hairline blueprint-grid theme-inverse">
       <div className="max-w-[1920px] mx-auto border-x border-border-hairline">
         
         {/* Main Grid */}
@@ -12,7 +13,10 @@ export default function Footer() {
           {/* Main Identifier */}
           <div className="p-10 md:p-16 flex flex-col justify-between min-h-[400px]">
              <div>
-                <span className="font-display text-[40px] md:text-[56px] tracking-tighter text-text-primary uppercase leading-[0.9]">DRIVERMADE</span>
+                <div className="flex items-center gap-4 mb-4">
+                  <Logo className="w-16 h-auto text-text-primary" />
+                  <span className="font-display text-[40px] md:text-[56px] tracking-tighter text-text-primary uppercase leading-[0.9]">DRIVERMADE</span>
+                </div>
                 <p className="font-mono text-[13px] text-text-muted mt-6 opacity-60 tracking-widest uppercase">PRECISION AUTOMOTIVE ENGINEERING</p>
              </div>
              <div className="space-y-1 text-text-muted text-[13px] font-mono leading-relaxed mt-10">
@@ -26,20 +30,38 @@ export default function Footer() {
 
           {/* The Method */}
           <div className="p-10 md:p-16 flex flex-col min-h-[400px]">
-            <h4 className="font-display text-[20px] tracking-widest text-text-primary uppercase mb-10 pb-4 border-b border-border-hairline">THE METHOD</h4>
-            <div className="flex-grow flex flex-col justify-between">
-              {[
-                { n: "01", t: "DIAGNOSE" },
-                { n: "02", t: "DOCUMENT" },
-                { n: "03", t: "INTERVENE" },
-                { n: "04", t: "VERIFY" }
-              ].map((step, i) => (
-                <div key={i} className="flex items-center gap-6 group cursor-default">
-                  <span className="font-mono text-[14px] text-accent opacity-50 group-hover:opacity-100 transition-opacity">{step.n}</span>
-                  <div className="flex-grow border-b border-border-hairline/30 group-hover:border-accent/50 transition-colors" />
-                  <span className="text-[16px] uppercase tracking-widest font-display text-text-muted group-hover:text-text-primary transition-colors">{step.t}</span>
-                </div>
-              ))}
+            <h4 className="font-display text-[20px] tracking-widest text-text-primary uppercase mb-6 pb-4 border-b border-border-hairline">THE METHOD</h4>
+            <p className="font-body text-[14px] leading-relaxed text-text-muted mb-8 pr-4">The Method has four underlying principles. They don't change between repair and performance work — but the language we use to describe them does.</p>
+            <div className="flex-grow flex gap-8">
+              <div className="w-1/2 flex flex-col justify-between">
+                <span className="font-mono text-[10px] text-text-muted uppercase tracking-widest mb-4">REPAIR</span>
+                {[
+                  { n: "01", t: "DIAGNOSE" },
+                   { n: "02", t: "DOCUMENT" },
+                   { n: "03", t: "INTERVENE" },
+                   { n: "04", t: "VERIFY" }
+                ].map((step, i) => (
+                  <div key={i} className="flex gap-4 group cursor-default items-center">
+                    <span className="font-mono text-[11px] text-accent opacity-50">{step.n}</span>
+                    <span className="text-[13px] uppercase tracking-widest font-display text-text-muted">{step.t}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="w-1/2 flex flex-col justify-between">
+                <span className="font-mono text-[10px] text-text-muted uppercase tracking-widest mb-4">PERFORMANCE</span>
+                {[
+                   { n: "01", t: "BASELINE" },
+                   { n: "02", t: "SPECIFY" },
+                   { n: "03", t: "BUILD" },
+                   { n: "04", t: "VERIFY" }
+                ].map((step, i) => (
+                  <div key={i} className="flex gap-4 group cursor-default items-center">
+                    <span className="font-mono text-[11px] text-accent opacity-50">{step.n}</span>
+                    <span className="text-[13px] uppercase tracking-widest font-display text-text-muted">{step.t}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

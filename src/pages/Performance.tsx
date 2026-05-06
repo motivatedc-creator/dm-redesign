@@ -28,7 +28,7 @@ const performanceTiers = [
 export default function Performance() {
   return (
     <div className="pt-20">
-      <section className="relative py-40 px-5 border-b border-border-hairline blueprint-grid">
+      <section className="relative py-40 px-5 border-b border-border-hairline blueprint-grid theme-inverse">
         <div className="max-w-[1280px] mx-auto">
           <FadeIn>
             <SectionHeader 
@@ -57,7 +57,7 @@ export default function Performance() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {performanceTiers.map((tier, i) => (
               <FadeIn key={tier.title} delay={0.1 * i} className="h-full">
-                <div className="border border-border-hairline p-8 flex flex-col h-full bg-bg-elevated hover:bg-bg-primary hover:border-accent transition-all duration-300 relative group overflow-hidden shadow-lg">
+                <div className="border border-border-hairline p-8 flex flex-col h-full bg-bg-elevated hover:bg-bg-primary hover:border-accent transition-all duration-300 relative group overflow-hidden">
                   <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/5 transition-colors duration-300 pointer-events-none" />
                   <span className="font-mono text-[13px] text-accent mb-4 uppercase tracking-[0.2em] relative z-10">{tier.eyebrow}</span>
                   <h3 className="font-display text-[40px] text-text-primary mb-6 uppercase relative z-10 leading-none">{tier.title}</h3>
@@ -83,9 +83,6 @@ export default function Performance() {
       </section>
 
       <section className="py-40 px-5 bg-bg-elevated border-t border-border-hairline text-center relative overflow-hidden blueprint-grid">
-         {/* Atmospheric lighting */}
-         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,66,246,0.1)_0%,transparent_50%)] opactity-50 pointer-events-none mix-blend-multiply" />
-         
          <div className="relative z-10 max-w-[800px] mx-auto space-y-12">
            <FadeIn>
              <SectionHeader align="center" eyebrow="READY TO START?" title="SPECIFY YOUR BUILD." />

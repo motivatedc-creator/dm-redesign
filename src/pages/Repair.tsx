@@ -1,24 +1,25 @@
 import { SectionHeader, Button, DataBlock, FadeIn } from "../components/UI";
 import { AutopsyCard } from "../components/Cards";
 import { Autopsy } from "../types";
+import PhotoPlaceholder from "../components/PhotoPlaceholder";
 
 const repairAutopsies: Autopsy[] = [
   {
     id: "DM-0431",
     platform: "BMW G30 540i",
     title: "RECURRING MISFIRE TRACED TO FUEL INJECTOR",
-    engineer: "Hassan A.",
+    engineer: "[ENGINEER 1]",
     date: "2026-04-22",
-    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070&auto=format&fit=crop",
+    image: "placeholder",
     type: "REPAIR"
   },
   {
     id: "DM-0419",
     platform: "AMG C63 (W205)",
     title: "UNSAFE THIRD-PARTY TUNE RESTORED TO OEM",
-    engineer: "Hassan A.",
+    engineer: "[ENGINEER 1]",
     date: "2026-04-08",
-    image: "https://images.unsplash.com/photo-1617469767053-d3b503a0b982?q=80&w=2062&auto=format&fit=crop",
+    image: "placeholder",
     type: "REPAIR"
   }
 ];
@@ -26,7 +27,7 @@ const repairAutopsies: Autopsy[] = [
 export default function Repair() {
   return (
     <div className="pt-20">
-      <section className="relative py-32 px-5 border-b border-border-hairline blueprint-grid min-h-[85vh] flex items-center">
+      <section className="relative py-32 px-5 border-b border-border-hairline blueprint-grid min-h-[85vh] flex items-center theme-inverse">
         <div className="max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <FadeIn>
             <SectionHeader 
@@ -40,7 +41,7 @@ export default function Repair() {
             </div>
           </FadeIn>
           <FadeIn delay={0.2} className="relative">
-            <div className="aspect-square bg-bg-primary border border-border-hairline p-8 flex flex-col justify-between shadow-2xl relative group overflow-hidden">
+            <div className="aspect-square bg-bg-primary border border-border-hairline p-8 flex flex-col justify-between relative group overflow-hidden">
                <div className="absolute inset-0 bg-signal/5 group-hover:bg-signal/10 transition-colors duration-700" />
                <div className="flex justify-between items-start z-10">
                  <div className="font-mono text-[10px] text-text-muted">ACTIVE_FAULT_DETECTED</div>
@@ -48,7 +49,7 @@ export default function Repair() {
                </div>
                
                <div className="text-center space-y-6 z-10 flex-grow flex flex-col justify-center">
-                  <div className="font-mono text-signal font-bold text-[80px] md:text-[120px] leading-none tracking-tighter mix-blend-multiply drop-shadow-[0_0_15px_rgba(193,39,45,0.4)]">P0301</div>
+                  <div className="font-mono text-signal font-bold text-[80px] md:text-[120px] leading-none tracking-tighter">P0301</div>
                   <div className="font-mono text-text-primary text-[14px] uppercase tracking-[0.2em]">Cylinder 1 Misfire Detected</div>
                   <div className="w-24 h-[1px] bg-signal mx-auto opacity-40 mt-8" />
                </div>
@@ -77,7 +78,7 @@ export default function Repair() {
             />
           </FadeIn>
           <FadeIn delay={0.1}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border-hairline border border-border-hairline shadow-xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border-hairline border border-border-hairline">
               <DataBlock label="ONE HOUR" value="AED 650" subValue="Per Session" />
               <DataBlock label="ONE ENGINEER" value="SENIOR" subValue="Diagnostician" />
               <DataBlock label="ONE FILE" value="PDF" subValue="Yours to keep" />
@@ -106,7 +107,7 @@ export default function Repair() {
       </section>
 
       <section className="py-40 px-5 border-t border-border-hairline bg-bg-primary relative overflow-hidden">
-         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1625049382604-db81d6f145be?q=80&w=2070&auto=format&fit=crop')] opacity-10 bg-cover bg-center mix-blend-luminosity grayscale" />
+         <PhotoPlaceholder description="Workshop floor wide-shot" className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-luminosity border-0" />
          <div className="max-w-[800px] mx-auto text-center relative z-10 space-y-12">
            <FadeIn>
              <h4 className="font-display text-[60px] md:text-[80px] leading-[0.9] text-text-primary">"DIAGNOSE FIRST. THEN DECIDE."</h4>

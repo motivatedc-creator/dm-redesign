@@ -1,4 +1,4 @@
-import { SectionHeader, Button, FadeIn, Oscilloscope } from "../components/UI";
+import { SectionHeader, Button, FadeIn } from "../components/UI";
 import { ArrowRight } from "lucide-react";
 
 const Step = ({ num, labelLeft, labelRight, anchor, children, blocks }: any) => (
@@ -11,7 +11,7 @@ const Step = ({ num, labelLeft, labelRight, anchor, children, blocks }: any) => 
           </div>
           <div className="relative z-10 space-y-6">
             <div className="flex items-center gap-4">
-               <div className="w-1 h-12 bg-accent shadow-[0_0_10px_rgba(123,66,246,0.3)]" />
+               <div className="w-1 h-12 bg-accent" />
                <h3 className="font-display text-[40px] md:text-[56px] text-text-primary leading-[0.9] uppercase">
                  {labelLeft} <br />
                  <span className="text-text-muted opacity-40">/</span> {labelRight}
@@ -42,14 +42,9 @@ export default function TheMethod() {
   return (
     <div className="pt-20">
       {/* Hero */}
-      <section className="relative h-[85vh] flex items-center px-5 overflow-hidden border-b border-border-hairline blueprint-grid">
+      <section className="relative h-[85vh] flex items-center px-5 overflow-hidden border-b border-border-hairline blueprint-grid theme-inverse">
         <div className="absolute inset-0 z-0 bg-bg-elevated">
-          {/* Subtle Dynamic Scanlines */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(37,99,235,0.08)_0%,transparent_60%)] pointer-events-none mix-blend-multiply" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(5,150,105,0.05)_0%,transparent_60%)] pointer-events-none mix-blend-multiply" />
-          <div className="absolute bottom-1/4 left-0 right-0 h-48 opacity-20 z-10 pointer-events-none scale-150 transform">
-            <Oscilloscope />
-          </div>
+          {/* Background */}
         </div>
 
         {/* Structural Elements */}
@@ -77,7 +72,7 @@ export default function TheMethod() {
                 <span className="opacity-20 hidden md:inline">/</span>
                 <a href="#step-03" className="hover:text-accent hover:tracking-[0.25em] transition-all flex items-center gap-2 group"><ArrowRight className="w-4 h-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" /> 03 INTERVENE / BUILD</a>
                 <span className="opacity-20 hidden md:inline">/</span>
-                <a href="#step-04" className="hover:text-verify hover:text-text-primary hover:tracking-[0.25em] transition-all flex items-center gap-2 group text-verify font-bold"><ArrowRight className="w-4 h-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" /> 04 VERIFY</a>
+                <a href="#step-04" className="hover:text-gold hover:text-text-primary hover:tracking-[0.25em] transition-all flex items-center gap-2 group text-gold font-bold"><ArrowRight className="w-4 h-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" /> 04 VERIFY</a>
              </div>
            </FadeIn>
         </div>
@@ -95,12 +90,11 @@ export default function TheMethod() {
            </FadeIn>
            
            <FadeIn delay={0.2} className="relative">
-             <div className="absolute inset-0 bg-accent/5 blur-3xl" />
-             <div className="bg-bg-primary border border-border-hairline p-12 relative z-10 shadow-2xl">
+             <div className="bg-bg-primary border border-border-hairline p-12 relative z-10">
                 <div className="grid grid-cols-2 gap-4 text-center">
                    <div className="space-y-6 border-r border-border-hairline pr-8 flex flex-col items-center">
-                     <h4 className="font-display text-accent text-[24px] uppercase tracking-widest">REPAIR</h4>
-                     <div className="w-8 h-px bg-accent/30" />
+                     <h4 className="font-display text-signal text-[24px] uppercase tracking-widest">REPAIR</h4>
+                     <div className="w-8 h-px bg-signal/30" />
                      <div className="font-mono text-[13px] text-text-muted space-y-4 tracking-[0.2em] uppercase">
                        <p className="hover:text-text-primary transition-colors cursor-default">01 DIAGNOSE</p>
                        <p className="hover:text-text-primary transition-colors cursor-default">02 DOCUMENT</p>
@@ -109,8 +103,8 @@ export default function TheMethod() {
                      </div>
                    </div>
                    <div className="space-y-6 pl-8 flex flex-col items-center">
-                     <h4 className="font-display text-verify text-[24px] uppercase tracking-widest">PERFORMANCE</h4>
-                     <div className="w-8 h-px bg-verify/30" />
+                     <h4 className="font-display text-accent text-[24px] uppercase tracking-widest">PERFORMANCE</h4>
+                     <div className="w-8 h-px bg-accent/30" />
                      <div className="font-mono text-[13px] text-text-muted space-y-4 tracking-[0.2em] uppercase">
                        <p className="hover:text-text-primary transition-colors cursor-default">01 BASELINE</p>
                        <p className="hover:text-text-primary transition-colors cursor-default">02 SPECIFY</p>
@@ -129,16 +123,16 @@ export default function TheMethod() {
         num="01" labelLeft="DIAGNOSE" labelRight="BASELINE" anchor="Measure before you change."
         blocks={
           <>
-            <div className="bg-bg-elevated border border-border-hairline p-8 group hover:border-accent transition-colors relative overflow-hidden">
-               <div className="absolute left-0 top-0 bottom-0 w-1 bg-accent transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform" />
-               <h5 className="font-mono text-[13px] text-accent mb-6 tracking-[0.2em]">REPAIR DATA</h5>
+            <div className="bg-bg-elevated border border-border-hairline p-8 group hover:border-signal transition-colors relative overflow-hidden">
+               <div className="absolute left-0 top-0 bottom-0 w-1 bg-signal transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform" />
+               <h5 className="font-mono text-[13px] text-signal mb-6 tracking-[0.2em]">REPAIR DATA</h5>
                <div className="bg-signal/10 border border-signal/30 p-6 font-mono text-[14px] text-signal tracking-widest">P0131 · LOW VOLTAGE</div>
             </div>
-            <div className="bg-bg-elevated border border-border-hairline p-8 group hover:border-verify transition-colors relative overflow-hidden">
-               <div className="absolute left-0 top-0 bottom-0 w-1 bg-verify transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform" />
-               <h5 className="font-mono text-[13px] text-verify mb-6 tracking-[0.2em]">PERFORMANCE DATA</h5>
-               <div className="h-14 bg-verify/10 border border-verify/30 w-full flex items-center px-6">
-                 <div className="w-1/2 h-[2px] bg-verify" />
+            <div className="bg-bg-elevated border border-border-hairline p-8 group hover:border-accent transition-colors relative overflow-hidden">
+               <div className="absolute left-0 top-0 bottom-0 w-1 bg-accent transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform" />
+               <h5 className="font-mono text-[13px] text-accent mb-6 tracking-[0.2em]">PERFORMANCE DATA</h5>
+               <div className="h-14 bg-accent/10 border border-accent/30 w-full flex items-center px-6">
+                 <div className="w-1/2 h-[2px] bg-accent" />
                </div>
                <div className="mt-4 font-mono text-[11px] text-text-muted uppercase tracking-[0.2em]">Stock Baseline Trace</div>
             </div>
@@ -161,9 +155,6 @@ export default function TheMethod() {
         num="03" labelLeft="INTERVENE" labelRight="BUILD" anchor="Execute the specification."
         blocks={
           <div className="col-span-2 border border-border-hairline p-8 text-center relative overflow-hidden">
-            <div className="absolute inset-0 opacity-20 pointer-events-none">
-              <Oscilloscope />
-            </div>
             <div className="relative z-10">
                <p className="font-mono text-[13px] text-accent tracking-[0.2em] mb-4">EXECUTION PHASE</p>
                <h4 className="font-display text-[40px] text-text-primary">THE BENCH</h4>
@@ -177,7 +168,7 @@ export default function TheMethod() {
       <Step 
         num="04" labelLeft="VERIFY" labelRight="VERIFY" anchor="Prove you did it."
         blocks={
-          <div className="col-span-2 bg-verify text-bg-primary p-8 flex items-center gap-6">
+          <div className="col-span-2 bg-gold text-bg-primary p-8 flex items-center gap-6">
             <div className="w-12 h-12 border-2 border-bg-primary flex items-center justify-center shrink-0">
                <div className="w-4 h-4 bg-bg-primary" />
             </div>
@@ -192,7 +183,6 @@ export default function TheMethod() {
       </Step>
 
       <section className="py-40 px-5 text-center bg-bg-elevated relative overflow-hidden blueprint-grid">
-         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,66,246,0.1)_0%,transparent_50%)] pointer-events-none mix-blend-multiply" />
          <div className="relative z-10 max-w-[800px] mx-auto">
             <FadeIn>
               <SectionHeader align="center" eyebrow="EVERY JOB. EVERY TIME." title="THE PROCESS IS THE PRODUCT." />

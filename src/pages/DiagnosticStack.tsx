@@ -29,7 +29,7 @@ const categories = [
 export default function DiagnosticStack() {
   return (
     <div className="pt-20">
-      <section className="relative py-32 px-5 border-b border-border-hairline">
+      <section className="relative py-32 px-5 border-b border-border-hairline theme-inverse">
         <div className="max-w-[1280px] mx-auto">
           <SectionHeader 
             eyebrow="DRIVERMADE · DIAGNOSTIC STACK"

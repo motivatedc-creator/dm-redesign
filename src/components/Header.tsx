@@ -2,13 +2,13 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Logo } from "./Logo";
 
 const navItems = [
   { label: "THE METHOD", path: "/the-method" },
   { label: "PERFORMANCE", path: "/performance" },
   { label: "REPAIR", path: "/repair" },
   { label: "AUTOPSIES", path: "/autopsies" },
-  { label: "CONTACT", path: "/contact" },
 ];
 
 export default function Header() {
@@ -22,35 +22,43 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHeroPage = ['/', '/performance', '/repair', '/the-method', '/the-diagnostic-stack'].includes(location.pathname);
+
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
-        scrolled ? "bg-bg-primary/80 backdrop-blur-xl border-border-hairline h-20" : "bg-transparent border-transparent h-24 md:h-32"
+        isHeroPage && !scrolled ? "theme-inverse bg-transparent border-transparent h-24 md:h-32" : 
+        scrolled ? "bg-bg-primary/80 backdrop-blur-xl border-border-hairline h-20 text-text-primary" : "bg-bg-primary border-transparent h-24 md:h-32 text-text-primary"
       }`}
     >
       <div className="max-w-[1920px] w-full mx-auto h-full px-5 md:px-10 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-4 group">
-          <div className="w-8 h-8 border-2 border-accent flex items-center justify-center group-hover:bg-accent transition-colors">
-            <span className="font-display leading-none text-text-primary block mt-[2px] group-hover:text-bg-primary">DM</span>
-          </div>
+          <Logo className="w-16 h-auto text-text-primary group-hover:text-text-primary/80 transition-colors" />
           <span className="font-display text-[26px] md:text-[32px] tracking-tighter text-text-primary uppercase mt-1">DRIVERMADE</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-12 mt-1">
+        <nav className="hidden lg:flex items-center gap-12 h-full">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`font-display text-[16px] md:text-[18px] tracking-[0.08em] transition-all relative py-2 uppercase ${
+              className={`font-display text-[16px] md:text-[18px] tracking-[0.08em] transition-all relative flex items-center h-full pt-1 uppercase group ${
                 location.pathname === item.path ? "text-text-primary" : "text-text-muted hover:text-text-primary"
               }`}
             >
               {item.label}
+              
+              {/* Inactive Hover Line */}
+              {location.pathname !== item.path && (
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+              )}
+              
+              {/* Active Line (motion layoutId for magic move) */}
               {location.pathname === item.path && (
                 <motion.div 
                   layoutId="nav-active"
-                  className="absolute -bottom-[2px] left-0 right-0 h-[2px] bg-accent"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-accent"
                 />
               )}
             </Link>
@@ -90,7 +98,10 @@ export default function Header() {
             className="fixed inset-0 bg-bg-primary z-50 flex flex-col p-10 lg:hidden"
           >
             <div className="flex justify-between items-center mb-16 mt-2">
-              <span className="font-display text-[26px] tracking-tighter uppercase">DRIVERMADE</span>
+              <div className="flex items-center gap-3">
+                <Logo className="w-10 h-auto text-text-primary" />
+                <span className="font-display text-[26px] tracking-tighter uppercase">DRIVERMADE</span>
+              </div>
               <button className="border border-border-hairline p-2" onClick={() => setIsMenuOpen(false)}><X className="w-6 h-6" /></button>
             </div>
             <div className="flex flex-col gap-8">

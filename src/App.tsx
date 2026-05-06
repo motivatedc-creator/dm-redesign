@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -13,7 +13,6 @@ import Repair from "./pages/Repair";
 import Performance from "./pages/Performance";
 import DiagnosticIntake from "./pages/DiagnosticIntake";
 import DiagnosticStack from "./pages/DiagnosticStack";
-import About from "./pages/About";
 import { BackgroundGrid } from "./components/UI";
 
 // Multi-step form needs to be available at both routes per spec
@@ -48,11 +47,11 @@ export default function App() {
             <Route path="/performance" element={<Performance />} />
             <Route path="/repair" element={<Repair />} />
             <Route path="/autopsies" element={<Placeholder name="Engineering Autopsies Library" />} />
-            <Route path="/contact" element={<About />} />
             <Route path="/repair/diagnostic-intake" element={<IntakePage />} />
             <Route path="/the-file-you-own" element={<Placeholder name="The File You Own" />} />
             <Route path="/the-diagnostic-stack" element={<DiagnosticStack />} />
-            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Navigate to="/the-method" replace />} />
+            <Route path="/about" element={<Navigate to="/the-method" replace />} />
             <Route path="/refused-jobs" element={<Placeholder name="Refused Jobs" />} />
             <Route path="*" element={<Placeholder name="404 - FAULT DETECTED" />} />
           </Routes>

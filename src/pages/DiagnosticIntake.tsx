@@ -25,7 +25,6 @@ export default function DiagnosticIntake() {
 
   return (
     <div className="pt-32 pb-20 px-5 min-h-screen bg-bg-primary blueprint-grid relative">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.03)_0%,transparent_70%)] pointer-events-none mix-blend-multiply" />
       <div className="max-w-[720px] mx-auto relative z-10">
         
         {/* Progress Bar */}

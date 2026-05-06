@@ -45,29 +45,7 @@ export function LiveTelemetry({ reference = "ACTIVE_DIAGNOSTIC" }: { reference?:
   return (
     <div className="font-mono text-accent text-[13px] tracking-[0.2em] uppercase flex items-center gap-4">
       <div className="w-2 h-2 bg-accent animate-pulse" />
-      {time} · DM-0435 · {reference}
-    </div>
-  );
-}
-
-/* --- OSCILLOSCOPE ANIMATION --- */
-export function Oscilloscope() {
-  return (
-    <div className="w-full h-full relative overflow-hidden flex items-center border-y border-border-hairline bg-bg-primary/80">
-       <svg className="w-[200%] h-full opacity-100" preserveAspectRatio="none" viewBox="0 0 1000 100">
-         <motion.path 
-           d="M0,50 L50,50 L60,20 L70,80 L80,50 L200,50 L210,-10 L220,110 L230,50 L350,50 L360,30 L370,70 L380,50 L500,50 L550,50 L560,20 L570,80 L580,50 L700,50 L710,-10 L720,110 L730,50 L850,50 L860,30 L870,70 L880,50 L1000,50" 
-           stroke="var(--color-accent)" 
-           strokeWidth="2"
-           fill="none" 
-           initial={{ x: 0 }}
-           animate={{ x: "-50%" }}  
-           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-         />
-         <line x1="0" y1="50" x2="1000" y2="50" stroke="var(--color-border-hairline)" strokeWidth="1" strokeDasharray="4 4" />
-       </svg>
-       {/* Inner Sub-Grid */}
-       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:10%_20px]" />
+      {time} · DM-[NNNN] · {reference}
     </div>
   );
 }
@@ -98,7 +76,7 @@ export function Button({
   
   const variants = {
     primary: "bg-text-primary text-bg-primary border-text-primary hover:bg-accent hover:text-bg-elevated hover:border-accent",
-    secondary: "bg-bg-elevated text-text-primary border-border-hairline hover:bg-border-hairline hover:text-text-primary transition-colors duration-300",
+    secondary: "bg-bg-elevated text-text-primary border-border-hairline hover:bg-bg-primary hover:text-accent transition-colors duration-300",
     whatsapp: "bg-[#25D366] text-bg-elevated border-[#25D366] hover:bg-[#1EBE5D] hover:border-[#1EBE5D] hover:text-bg-elevated transition-colors duration-200",
     tertiary: "border-transparent px-0 bg-transparent text-accent hover:text-accent-hover hover:underline hover:underline-offset-8 normal-case font-body text-xl tracking-normal p-0 h-auto flex-shrink-0",
     icon: "p-2 w-12 h-12 aspect-square border-border-hairline hover:border-accent flex items-center justify-center bg-bg-elevated",
@@ -158,7 +136,9 @@ export function DataBlock({ label, value, subValue, type = "stat", status = "nor
         <div className="space-y-1 relative z-10">
           <div className="font-mono text-4xl md:text-5xl lg:text-[56px] text-text-primary leading-none tracking-tight">{value}</div>
           {subValue && (
-            <div className="font-mono text-[16px] text-text-muted line-through pt-2">was {subValue}</div>
+            <div className={`font-mono text-[16px] text-text-muted pt-2 ${subValue.includes('Baseline') ? 'line-through' : ''}`}>
+              {subValue.includes('Baseline') ? `was ${subValue}` : subValue}
+            </div>
           )}
         </div>
       </div>
@@ -172,13 +152,15 @@ export function DataBlock({ label, value, subValue, type = "stat", status = "nor
   );
 }
 
-export function SectionHeader({ eyebrow, title, subline, align = "left", light = false }: { eyebrow: string, title: string, subline?: string, align?: "left" | "center", light?: boolean }) {
+export function SectionHeader({ eyebrow, title, subline, align = "left", light = false }: { eyebrow?: string, title: string, subline?: string, align?: "left" | "center", light?: boolean }) {
   return (
     <div className={`mb-16 ${align === "center" ? "text-center mx-auto max-w-4xl" : "max-w-3xl"}`}>
-      <div className={`flex items-center gap-4 mb-6 ${align === "center" ? "justify-center" : ""}`}>
-        <span className={`font-mono text-[13px] tracking-[0.2em] uppercase ${light ? "text-accent" : "text-accent"}`}>{eyebrow}</span>
-        {align !== "center" && !light && <div className="h-px bg-border-hairline flex-grow max-w-[100px]" />}
-      </div>
+      {eyebrow && (
+        <div className={`flex items-center gap-4 mb-6 ${align === "center" ? "justify-center" : ""}`}>
+          <span className={`font-mono text-[13px] tracking-[0.2em] uppercase ${light ? "text-accent" : "text-accent"}`}>{eyebrow}</span>
+          {align !== "center" && !light && <div className="h-px bg-border-hairline flex-grow max-w-[100px]" />}
+        </div>
+      )}
       <h2 className={`font-display text-[48px] md:text-[72px] leading-[0.95] mb-6 ${light ? "text-bg-primary" : "text-text-primary"}`}>{title}</h2>
       {subline && <p className={`font-body text-xl md:text-[24px] leading-relaxed ${light ? "text-text-muted-d" : "text-text-muted"}`}>{subline}</p>}
     </div>
