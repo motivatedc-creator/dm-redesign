@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bebas+Neue&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #F4F4F5;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-light: #E4E4E7;
+  --color-bg-copy: #18181B;
+
+  --color-text-primary: #09090B;
+  --color-text-primary-d: #FAFAFA;
+  --color-text-muted: #71717A;
+  --color-text-muted-d: #A1A1AA;
+
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-signal: #E11D48;
+  --color-verify: #059669;
+
+  --color-border-hairline: #E4E4E7;
+  --color-border-hairline-d: #D4D4D8;
+  --color-border-active: #2563EB;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Barlow Condensed", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-body antialiased selection:bg-accent/30 selection:text-white;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2v-20h2v20h2v-20h2v20h2v-20h2v20h2v-20h2v20h2v-20h2v20h2v-20h2v20h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v2h-2v-20h-2v20h-2v-20h-2v20h-2v-20h-2v20h-2v-20h-2v20h-2v-20h-2v20h-2v-20h-2v20H20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20z' fill='%23000000' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-hero-d { @apply text-[100px] lg:text-[140px] leading-[0.9] font-display uppercase tracking-normal; }
+  .text-hero-m { @apply text-[60px] md:text-[80px] leading-[0.9] font-display uppercase tracking-normal; }
+  .text-h2-d { @apply text-[56px] leading-[1] font-display uppercase tracking-normal; }
+  .text-h2-m { @apply text-[40px] leading-[1] font-display uppercase tracking-normal; }
+  .text-sub { @apply text-[24px] leading-[1.4]; }
+  .text-mono { @apply font-mono text-[13px] leading-[1.5]; }
+  .border-hairline { @apply border border-border-hairline; }
+  .blueprint-grid { @apply border-x border-border-hairline relative bg-transparent z-0; }
+  .blueprint-grid::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none border-x border-border-hairline opacity-50 z-[-1];
+    left: 25%; right: 25%; width: 50%;
+  }
+  .text-stroke-primary {
+    -webkit-text-stroke: 1px var(--color-text-primary);
+  }
+}
